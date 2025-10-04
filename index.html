@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Class &bull; Apostilas Educacionais</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-light: #1a1a1a;
+            --primary: #ffffff;
+            --primary-dark: #cccccc;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --spacing-3xl: 4rem;
+            --spacing-4xl: 6rem;
+            --font-family: "Urbanist", sans-serif;
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+            --shadow-primary: 0 4px 15px rgba(255, 255, 255, 0.2);
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 15, 15, 0.9);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            color: var(--text-primary);
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+            filter: grayscale(100%) brightness(200%);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 15px;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all var(--transition-normal);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #000;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Apostilas Section */
+        .apostilas-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--primary);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .apostilas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .apostila-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            transition: all var(--transition-normal);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .apostila-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .apostila-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .apostila-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-category {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .card-status {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: var(--radius-md);
+        }
+
+        .status-ativo {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .card-author, .card-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .card-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            font-weight: 600;
+            transition: all var(--transition-normal);
+            margin-bottom: 10px;
+        }
+
+        .card-button:hover {
+            background-color: var(--primary);
+            color: #000;
+        }
+
+        /* Floating elements */
+        .floating-icon {
+            position: absolute;
+            font-size: 30px;
+            color: var(--text-primary);
+            opacity: 0.15;
+            animation: move 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes move {
+            0% { transform: translateY(-100px) translateX(0); }
+            100% { transform: translateY(110vh) translateX(50vw); }
+        }
+
+        /* Particles */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(145deg, #0a0a0a, var(--bg-dark));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            max-width: 400px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            filter: grayscale(100%) brightness(200%);
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .link-group h4 {
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .link-group ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-group a {
+            color: var(--text-secondary);
+            transition: color var(--transition-normal);
+        }
+
+        .link-group a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-credits {
+            color: var(--text-secondary);
+        }
+
+        .footer-credits strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .social-link.instagram:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Staff Section */
+        .staff-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-dark) 100%);
+            position: relative;
+        }
+
+        .staff-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .staff-member {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            text-align: center;
+            transition: all var(--transition-normal);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .staff-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .staff-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .staff-member:hover::before {
+            transform: scaleX(1);
+        }
+
+        .staff-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .staff-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .staff-role {
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .apostilas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="images/apostila4morim.netlify.app-network.gif" alt="Network Class">
+                    Network Class
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#apostilas">Apostilas</a></li>
+                    <li><a href="https://discord.gg/n5HteWsC" target="_blank">Suporte</a></li>
+                    <li><a href="https://discord.gg/n5HteWsC" target="_blank">Comunidade</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Network Class Apostilas</h1>
+                <h2>MATERIAIS EDUCACIONAIS DE QUALIDADE</h2>
+                <p>
+                    Acesse apostilas completas e atualizadas para todos os anos do ensino fundamental e m&eacute;dio. 
+                    Conte&uacute;do organizado por bimestre para facilitar seus estudos e melhorar seu desempenho escolar.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#apostilas" class="btn btn-primary">
+                        <i class="fas fa-book"></i> Ver Apostilas
+                    </a>
+                    <a href="https://discord.gg/networkclass" target="_blank" class="btn btn-secondary">
+                        <i class="fab fa-discord"></i> Entrar na Comunidade
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apostilas Section -->
+    <section id="apostilas" class="apostilas-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">
+                    <i class="fas fa-bolt"></i> Apostilas Dispon&iacute;veis
+                </span>
+                <h2 class="section-title">Materiais por Ano</h2>
+                <p class="section-description">
+                    Nossa cole&ccedil;&atilde;o completa de apostilas organizadas por ano e bimestre para facilitar 
+                    seus estudos e garantir o melhor aproveitamento acad&ecirc;mico
+                </p>
+            </div>
+
+            <div class="apostilas-grid">
+                <!-- 6 Ano -->
+                <div class="apostila-card">
+                    <div class="card-header">
+                        <span class="card-category">Fundamental</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">6 Ano</h3>
+                    <p class="card-description">
+                        Apostilas do 6 ano do ensino fundamental com conte&uacute;dos de Portugu&ecirc;s, Matem&aacute;tica, 
+                        Ci&ecirc;ncias, Geografia e Hist&oacute;ria.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: Network Class
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/146052/1369041.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Portugu&ecirc;s e Matem&aacute;tica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143239/1339972.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Ci&ecirc;ncias, Geografia e Hist&oacute;ria
+                    </a>
+                </div>
+
+                <!-- 7 Ano -->
+                <div class="apostila-card">
+                    <div class="card-header">
+                        <span class="card-category">Fundamental</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">7 Ano</h3>
+                    <p class="card-description">
+                        Apostilas do 7 ano do ensino fundamental com conte&uacute;dos atualizados e alinhados 
+                        &agrave; grade curricular oficial.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: Network Class
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143249/1340054.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Portugu&ecirc;s e Matem&aacute;tica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143241/1339982.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Ci&ecirc;ncias, Geografia e Hist&oacute;ria
+                    </a>
+                </div>
+
+                <!-- 8 Ano -->
+                <div class="apostila-card">
+                    <div class="card-header">
+                        <span class="card-category">Fundamental</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">8 Ano</h3>
+                    <p class="card-description">
+                        Apostilas do 8 ano do ensino fundamental com foco em prepara&ccedil;&atilde;o para o ensino m&eacute;dio 
+                        e desenvolvimento de habilidades essenciais.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: Network Class
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143251/1340077.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Portugu&ecirc;s e Matem&aacute;tica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143243/1339995.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Ci&ecirc;ncias, Hist&oacute;ria e Geografia
+                    </a>
+                </div>
+
+                <!-- 9 Ano -->
+                <div class="apostila-card">
+                    <div class="card-header">
+                        <span class="card-category">Fundamental</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">9 Ano</h3>
+                    <p class="card-description">
+                        Apostilas do 9 ano do ensino fundamental com prepara&ccedil;&atilde;o para o ensino m&eacute;dio 
+                        e revis&atilde;o de conte&uacute;dos essenciais.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: Network Class
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143253/1340092.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Portugu&ecirc;s e Matem&aacute;tica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143245/1340004.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Ci&ecirc;ncias, Geografia e Hist&oacute;ria
+                    </a>
+                </div>
+
+                <!-- 1 Ano EM -->
+                <div class="apostila-card">
+                    <div class="card-header">
+                        <span class="card-category">Ensino M&eacute;dio</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">1 Ano </h3>
+                    <p class="card-description">
+                        Apostilas do 1 ano do ensino m&eacute;dio com conte&uacute;dos aprofundados e prepara&ccedil;&atilde;o 
+                        para vestibulares e ENEM.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: Network Class
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143255/1340137.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Portugu&ecirc;s e Matem&aacute;tica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143264/1340432.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Biologia, Qu&iacute;mica e F&iacute;sica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/146299/1376470.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Hist&oacute;ria e Geografia
+                    </a>
+                </div>
+
+                <!-- 2 Ano EM -->
+                <div class="apostila-card">
+                    <div class="card-header">
+                        <span class="card-category">Ensino M&eacute;dio</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">2 Ano </h3>
+                    <p class="card-description">
+                        Apostilas do 2 ano do ensino m&eacute;dio com foco em aprofundamento de conte&uacute;dos 
+                        e prepara&ccedil;&atilde;o para exames.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: Network Class
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143257/1340145.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Portugu&ecirc;s e Matem&aacute;tica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143268/1340460.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Biologia, Qu&iacute;mica e F&iacute;sica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143266/1340446.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Hist&oacute;ria e Geografia
+                    </a>
+                </div>
+
+                <!-- 3 Ano EM -->
+                <div class="apostila-card">
+                    <div class="card-header">
+                        <span class="card-category">Ensino M&eacute;dio</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">3 Ano </h3>
+                    <p class="card-description">
+                        Apostilas do 3 ano do ensino m&eacute;dio com revis&atilde;o completa e prepara&ccedil;&atilde;o intensiva 
+                        para vestibulares e ENEM.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: Network Class
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143259/1340155.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Portugu&ecirc;s e Matem&aacute;tica
+                    </a>
+                    <a href="https://acervocmsp.educacao.sp.gov.br/143270/1340475.pdf" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Hist&oacute;ria e F&iacute;sica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section class="staff-section">
+        <div class="container">
+            <h2 class="staff-title">Nossa Equipe</h2>
+            <div class="staff-grid">
+                <div class="staff-member">
+                    <img src="images/apostila4morim.netlify.app-working.jpg" alt="Working" class="staff-avatar">
+                    <p class="staff-name">Working</p>
+                    <p class="staff-role">Leader</p>
+                </div>
+                <div class="staff-member">
+                    <img src="images/apostila4morim.netlify.app-snttoswx.jpeg" alt="Saints" class="staff-avatar">
+                    <p class="staff-name">Saints</p>
+                    <p class="staff-role">Co-Leader</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/apostila4morim.netlify.app-network.gif" alt="Network Class">
+                    </div>
+                    <p class="footer-description">
+                        Plataforma educacional desenvolvida para oferecer materiais de estudo 
+                        de qualidade para estudantes do ensino fundamental e m&eacute;dio.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="#apostilas">Apostilas</a></li>
+                            <li><a href="https://discord.gg/n5HteWsC" target="_blank">Suporte</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>Comunidade</h4>
+                        <ul>
+                            <li><a href="https://discord.gg/n5HteWsC" target="_blank">Discord</a></li>
+                            <li><a href="https://github.com/snttoswx" target="_blank">GitHub</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-credits">
+                    <p>Desenvolvido por <strong>snttoswx</strong></p>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/snttoswx" target="_blank" class="social-link instagram">
+                        <i class="fab fa-github"></i> snttoswx
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efeito de part&iacute;culas no background
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particlesArray = [];
+            
+            // Configurar canvas
+            function setupCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            // Classe Part&iacute;cula
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 1 - 0.5;
+                    this.speedY = Math.random() * 1 - 0.5;
+                    this.color = `rgba(255, 255, 255, ${Math.random() * 0.3 + 0.1})`;
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    if (this.x > canvas.width || this.x < 0) {
+                        this.speedX = -this.speedX;
+                    }
+                    if (this.y > canvas.height || this.y < 0) {
+                        this.speedY = -this.speedY;
+                    }
+                }
+                
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            // Inicializar part&iacute;culas
+            function init() {
+                particlesArray = [];
+                const numberOfParticles = (canvas.width * canvas.height) / 9000;
+                
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+            
+            // Conectar part&iacute;culas pr&oacute;ximas
+            function connect() {
+                const maxDistance = 100;
+                for (let a = 0; a < particlesArray.length; a++) {
+                    for (let b = a; b < particlesArray.length; b++) {
+                        const dx = particlesArray[a].x - particlesArray[b].x;
+                        const dy = particlesArray[a].y - particlesArray[b].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < maxDistance) {
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance/maxDistance})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            // Anima&ccedil;&atilde;o
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+                
+                connect();
+                requestAnimationFrame(animate);
+            }
+            
+            // Inicializar e come&ccedil;ar anima&ccedil;&atilde;o
+            setupCanvas();
+            init();
+            animate();
+            
+            // Reconfigurar ao redimensionar a janela
+            window.addEventListener('resize', () => {
+                setupCanvas();
+                init();
+            });
+        }
+
+        // Menu mobile
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Iniciar part&iacute;culas quando a p&aacute;gina carregar
+        window.addEventListener('load', initParticles);
+
+        // Anima&ccedil;&atilde;o de scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Atualizar o ano no footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
